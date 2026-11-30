@@ -3,6 +3,23 @@ local task = require("@lune/task")
 
 local game = roblox.Instance.new("DataModel")
 local workspace = game:GetService("Workspace")
+local players = game:GetService("Players")
+
+-- Create mock player & character for cits561
+local localPlayer = roblox.Instance.new("Player")
+localPlayer.Name = "cits561"
+localPlayer.Parent = players
+
+local character = roblox.Instance.new("Model")
+character.Name = "cits561"
+local hrp = roblox.Instance.new("Part")
+hrp.Name = "HumanoidRootPart"
+hrp.Parent = character
+local humanoid = roblox.Instance.new("Humanoid")
+humanoid.Parent = character
+character.Parent = workspace
+localPlayer.Character = character
+
 local env = {}
 
 local globals = {
@@ -27,6 +44,6 @@ return function(targetEnv)
             targetEnv[k] = v
         end
     end
-    print("[Mock] Roblox & Executor environment loaded.")
+    print("[Mock] Roblox & Executor environment loaded (Player: cits561).")
     return globals
 end
