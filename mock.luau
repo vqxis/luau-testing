@@ -21,10 +21,12 @@ local globals = {
     newcclosure = function(fn) return fn end,
 }
 
-local callerEnv = getfenv(2)
-for k, v in pairs(globals) do
-    callerEnv[k] = v
+return function(targetEnv)
+    if targetEnv then
+        for k, v in pairs(globals) do
+            targetEnv[k] = v
+        end
+    end
+    print("[Mock] Roblox & Executor environment loaded.")
+    return globals
 end
-
-print("[Mock] Roblox & Executor environment loaded.")
-return globals
