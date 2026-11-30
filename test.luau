@@ -1,4 +1,6 @@
-require("./mock") local args = {
+require("./mock")(getfenv())
+
+local args = {
     [1] = false,
     [2] = 8000000000000000000,
     [3] = "Cash",
