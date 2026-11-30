@@ -1,14 +1,30 @@
 local roblox = require("@lune/roblox")
-
-local env = {}
-_G.getgenv = function() return env end
-_G.identifyexecutor = function() return "LuneMock", "1.0" end
-_G.hookfunction = function(old, new) return old end
-_G.newcclosure = function(fn) return fn end
+local task = require("@lune/task")
 
 local game = roblox.Instance.new("DataModel")
-_G.game = game
-_G.workspace = game:GetService("Workspace")
-_G.task = require("@lune/task")
+local workspace = game:GetService("Workspace")
+local env = {}
+
+local globals = {
+    game = game,
+    workspace = workspace,
+    task = task,
+    Instance = roblox.Instance,
+    Vector3 = roblox.Vector3,
+    CFrame = roblox.CFrame,
+    Color3 = roblox.Color3,
+    UDim2 = roblox.UDim2,
+    Enum = roblox.Enum,
+    getgenv = function() return env end,
+    identifyexecutor = function() return "LuneMock", "1.0" end,
+    hookfunction = function(old, new) return old end,
+    newcclosure = function(fn) return fn end,
+}
+
+local callerEnv = getfenv(2)
+for k, v in pairs(globals) do
+    callerEnv[k] = v
+end
 
 print("[Mock] Roblox & Executor environment loaded.")
+return globals
